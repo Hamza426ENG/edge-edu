@@ -1,0 +1,16 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__claude_ai_Figma__whoami",
+      "mcp__claude_ai_Figma__generate_diagram",
+      "Bash(curl -s -o /tmp/uxflow.png \"https://s3-alpha.figma.com/thumbnails/2696ee2b-3066-42e6-a5df-2b4b9c1c175b?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIAQ4GOSFWCX3MXBVFK%2F20260421%2Fus-west-2%2Fs3%2Faws4_request&X-Amz-Date=20260421T011356Z&X-Amz-Expires=604800&X-Amz-SignedHeaders=host&X-Amz-Signature=a0d89834e4dfcc5034c84e33e127aa05b415d4f29212a3c1ca95d72dbfd773be\")",
+      "Bash(qlmanage -t -s 1600 -o /tmp /tmp/uxflow.png)",
+      "mcp__claude_ai_Figma__create_new_file",
+      "mcp__claude_ai_Figma__use_figma",
+      "Bash(git -C /Users/hamzazulfiqar/Downloads/edge-edu status)",
+      "Bash(git init *)",
+      "Bash(git add *)",
+      "Bash(git -c user.email=hamza.zulfqar@onedge.co -c 'user.name=Hamza Zulfqar' commit -q -m 'Initial commit: Edge Edu — Rydon-styled LMS *)"
+    ]
+  }
+}

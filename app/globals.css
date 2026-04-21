@@ -1,0 +1,134 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Edge semantic tokens, mirrored from Figma variables. */
+    --font-body: "Inter", system-ui, sans-serif;
+    --font-display: "Inter Tight", "Inter", system-ui, sans-serif;
+
+    --edge-text-body: #1B1D20;
+    --edge-text-headings: #000000;
+    --edge-surface-primary: #FFFFFF;
+    --edge-surface-page: #F5F2FC;
+    --edge-border-primary: #DCDFE3;
+  }
+
+  * {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-white text-ink-800 font-sans;
+    color: var(--edge-text-body);
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    color: var(--edge-text-headings);
+  }
+
+  /* Focus rings that look intentional — Edge brand primary. */
+  *:focus-visible {
+    @apply outline-none ring-2 ring-brand-600 ring-offset-2 ring-offset-white rounded-sm;
+  }
+
+  /* Selection */
+  ::selection {
+    @apply bg-brand-200 text-brand-900;
+  }
+}
+
+@layer components {
+  /* Glass surface used for nav, floating cards, etc. */
+  .glass {
+    @apply bg-white/80 backdrop-blur-md border border-white/60;
+  }
+
+  .glass-strong {
+    @apply bg-white/95 backdrop-blur-lg border border-white/70;
+  }
+
+  /* Subtle noise texture for premium feel */
+  .noise::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.35'/%3E%3C/svg%3E");
+    opacity: 0.04;
+    mix-blend-mode: multiply;
+    pointer-events: none;
+  }
+
+  /* Animated underline for nav links */
+  .nav-link {
+    @apply relative text-ink-600 font-medium text-sm transition-colors hover:text-ink-900;
+  }
+
+  .nav-link::after {
+    content: "";
+    @apply absolute left-0 -bottom-1 h-px w-0 bg-brand-700 transition-all duration-300;
+  }
+
+  .nav-link:hover::after,
+  .nav-link.active::after {
+    @apply w-full;
+  }
+
+  /* Stagger fade-up utility */
+  .stagger > * {
+    @apply opacity-0;
+    animation: fade-up 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+
+  .stagger > *:nth-child(1) { animation-delay: 0ms; }
+  .stagger > *:nth-child(2) { animation-delay: 80ms; }
+  .stagger > *:nth-child(3) { animation-delay: 160ms; }
+  .stagger > *:nth-child(4) { animation-delay: 240ms; }
+  .stagger > *:nth-child(5) { animation-delay: 320ms; }
+  .stagger > *:nth-child(6) { animation-delay: 400ms; }
+  .stagger > *:nth-child(7) { animation-delay: 480ms; }
+  .stagger > *:nth-child(8) { animation-delay: 560ms; }
+}
+
+@layer utilities {
+  /* Smooth scroll snap for horizontal pill rows */
+  .snap-scroll {
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+
+  .snap-scroll::-webkit-scrollbar {
+    display: none;
+  }
+
+  .snap-item {
+    scroll-snap-align: start;
+  }
+
+  /* Mask gradients for fading edges on scroll containers */
+  .fade-edges-x {
+    mask-image: linear-gradient(
+      to right,
+      transparent,
+      black 3%,
+      black 97%,
+      transparent
+    );
+  }
+
+  /* Rydon-style emphasis — tight display cut, brand-purple, same weight/slant
+     as the rest of the headline. Keeps headlines mono-family (Inter only). */
+  .serif-italic {
+    font-family: var(--font-display);
+    font-style: normal;
+    font-weight: 700;
+    letter-spacing: -0.028em;
+  }
+}
